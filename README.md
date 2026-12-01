@@ -4,6 +4,16 @@ A web app that lets you upload a PDF (a pitch deck, business plan, proposal — 
 
 **Live logic, not a mockup**: the personas aren't scripted — they're generated per-document, per-question, grounded in the actual text you upload.
 
+## At a glance
+
+| | |
+|---|---|
+| **What** | Upload a PDF, ask a question, get a CEO, a CTO and a CFO answer in turn, then a consensus summary |
+| **Retrieval** | 1,000-character chunks with 200 overlapping; top 5 by cosine similarity, in memory |
+| **Models** | `gpt-4o` for chat, `text-embedding-3-small` for embeddings (Vercel AI SDK) |
+| **Cost per turn** | One LLM call, streamed |
+| **My part** | Agent orchestration: the multi-persona system prompt, streaming response handling and the retrieval-to-prompt wiring |
+
 ## What it does, concretely
 
 1. You upload a PDF.
@@ -111,3 +121,7 @@ Open [http://localhost:3000](http://localhost:3000), upload a PDF, and ask the b
 - No persistent vector store — embeddings live only in browser memory for the session.
 - No conversation memory beyond what's sent in each request's message array.
 - No streaming token-level UI polish (structured message deltas) — the client reads raw text chunks.
+
+## Contact
+
+**Raunaq (Ronny) Singh Dev**: [LinkedIn](https://www.linkedin.com/in/ronnysinghdev) · [GitHub](https://github.com/raunaqdev) · [Portfolio](https://raunaqdev.github.io) · raunaq.dev19@gmail.com
